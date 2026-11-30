@@ -2,6 +2,7 @@ export interface SocialLinks {
   github: string
   githubUsername: string
   linkedin: string
+  linkedinHandle: string
   email: string
   cvUrl?: string
 }
@@ -16,6 +17,7 @@ export interface ProjectItem {
   name: string
   slug: string
   status: 'production' | 'in-dev' | 'open-source'
+  subtitle?: string
   description: string
   highlights: string[]
   stack: string[]
@@ -35,12 +37,18 @@ export interface TimelineItem {
 
 export interface ProfileData {
   name: string
+  fullName: string
   handle: string
   role: string
   headline: string
   location: string
   availableForWork: boolean
   about: string[]
+  yamlSpecs: {
+    formacao: string[]
+    foco: string[]
+    idiomas: string[]
+  }
   metrics: { label: string; value: string }[]
   socials: SocialLinks
   skills: SkillGroup[]
@@ -49,122 +57,216 @@ export interface ProfileData {
 }
 
 // ============================================================================
-// EDITE SEUS DADOS AQUI — Todo o site é alimentado por este arquivo!
+// DADOS DO PORTFÓLIO — Felipe Carvalho Coronado Oropeza
 // ============================================================================
 export const profile: ProfileData = {
-  name: 'Felipe Carvalho',
+  name: 'Felipe Oropeza',
+  fullName: 'Felipe Carvalho Coronado Oropeza',
   handle: 'felipecarvalho-back',
-  role: 'Desenvolvedor Backend & Full Stack',
+  role: 'Em busca de Estágio / Júnior em Back-end ou Full Stack',
   headline:
-    'Construindo APIs robustas, arquiteturas escaláveis e aplicações web modernas de ponta a ponta.',
-  location: 'Brasil · Remoto',
+    'Graduando em Análise e Desenvolvimento de Sistemas (FATEC) e Técnico em DS (ETEC), construindo projetos práticos com APIs REST, Node.js, PHP/Laravel, SQL e Docker em busca da minha primeira oportunidade como desenvolvedor.',
+  location: 'Caieiras, SP · Brasil',
   availableForWork: true,
 
   about: [
-    'Desenvolvedor focado em engenharia de software Backend e Full Stack, apaixonado por resolver problemas reais com código limpo, seguro e bem arquitetado.',
-    'Experiência na criação de APIs RESTful, modelagem de bancos de dados relacionais e não-relacionais, autenticação/autorização, integrações entre serviços e interfaces reativas com Vue e TypeScript.',
-    'Sempre buscando boas práticas como SOLID, Clean Architecture, testes automatizados e automação de deploy (CI/CD).',
+    'Sou estudante de Análise e Desenvolvimento de Sistemas na FATEC Carapicuíba, Técnico em Desenvolvimento de Sistemas pela ETEC Basilides de Godoy e atualmente atuo como Estagiário de TI na SEDUC-SP. Meu objetivo atual é conquistar minha primeira oportunidade profissional especificamente como Desenvolvedor (Estágio ou Júnior — Back-end ou Full Stack).',
+    'Ao longo da minha formação técnica e superior, venho desenvolvendo projetos práticos completos — incluindo meu TCC apresentado no XIX SIMGETEC (Sentinela) — construindo APIs REST e sistemas web em arquitetura MVC com Node.js (Express), PHP 8+ (Laravel, CodeIgniter 4, Slim 4), ASP.NET (C#) e Python (FastAPI).',
+    'Tenho base sólida em bancos de dados relacionais (PostgreSQL, MySQL) e NoSQL (MongoDB), autenticação segura (JWT, sessões, RBAC), Docker e Git/GitHub, além de vivência real de atendimento a usuários, resolução de problemas e responsabilidade operacional.',
   ],
 
+  yamlSpecs: {
+    formacao: [
+      'ADS — FATEC Carapicuíba (2024–2027)',
+      'Técnico em DS — ETEC Basilides de Godoy',
+    ],
+    foco: [
+      'APIs RESTful & Arquitetura MVC',
+      'Autenticação (JWT, Sessões, RBAC)',
+      'Modelagem SQL (PostgreSQL / MySQL) & MongoDB',
+      'Containers Docker & Integração Full Stack',
+    ],
+    idiomas: ['Português (Nativo)', 'Inglês (Leitura técnica)'],
+  },
+
   metrics: [
-    { label: 'Foco Principal', value: 'Backend & APIs' },
-    { label: 'Arquitetura', value: 'REST · Clean Arch' },
-    { label: 'Deploy & Infra', value: 'Docker · CI/CD' },
+    { label: 'Back-end Core', value: 'Node.js · PHP 8+ · C#' },
+    { label: 'Bancos de Dados', value: 'PostgreSQL · MySQL · Mongo' },
+    { label: 'Formação', value: 'FATEC & ETEC' },
   ],
 
   socials: {
     github: 'https://github.com/felipecarvalho-back',
     githubUsername: 'felipecarvalho-back',
-    linkedin: 'https://linkedin.com/in/seu-perfil',
-    email: 'seuemail@exemplo.com',
-    cvUrl: '', // Coloque o link para seu PDF (ex: '/curriculo-felipe.pdf' na pasta public/)
+    linkedin: 'https://www.linkedin.com/in/felipeoropeza',
+    linkedinHandle: 'in/felipeoropeza',
+    email: 'felipe2006.co@gmail.com',
+    cvUrl: `${import.meta.env.BASE_URL}Curriculo_Felipe_Oropeza.pdf`,
   },
 
   skills: [
     {
-      category: 'Backend & Linguagens',
+      category: 'Back-end & APIs REST',
       command: 'ls ./skills/backend',
-      items: ['Node.js', 'TypeScript', 'JavaScript', 'Java / C# / Python', 'REST APIs', 'JWT & OAuth2'],
+      items: [
+        'Node.js (Express)',
+        'PHP 8+',
+        'Laravel',
+        'CodeIgniter 4',
+        'Slim 4',
+        'ASP.NET (C#)',
+        'Python (FastAPI)',
+        'Arquitetura MVC',
+        'JWT / Cookies / bcrypt',
+        'RBAC',
+      ],
     },
     {
-      category: 'Banco de Dados & Cache',
+      category: 'Bancos de Dados & SQL',
       command: 'ls ./skills/database',
-      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Prisma / TypeORM', 'Modelagem SQL'],
+      items: [
+        'PostgreSQL',
+        'Supabase',
+        'MySQL',
+        'MongoDB',
+        'Modelagem Relacional',
+        'Consultas SQL (JOIN, GROUP BY)',
+        'Otimização & Consistência',
+      ],
     },
     {
-      category: 'Frontend & Integração',
+      category: 'Front-end & Mobile',
       command: 'ls ./skills/frontend',
-      items: ['Vue 3', 'Vite', 'HTML5 & CSS3', 'Tailwind CSS', 'Consumo de APIs'],
+      items: [
+        'JavaScript (ES6+)',
+        'TypeScript',
+        'Vue 3',
+        'Livewire',
+        'Alpine.js',
+        'Tailwind CSS',
+        'Bootstrap',
+        'HTML5 & CSS3',
+        'NativePHP',
+      ],
     },
     {
       category: 'DevOps & Ferramentas',
       command: 'ls ./skills/devops',
-      items: ['Git & GitHub', 'Docker', 'GitHub Actions', 'Linux / Bash', 'Postman / Insomnia'],
+      items: [
+        'Git & GitHub (PRs, Branches)',
+        'Docker',
+        'Docker Compose',
+        'Postman',
+        'NPM & Composer',
+        'GitHub Actions',
+      ],
     },
   ],
 
   projects: [
     {
-      name: 'API de Gestão & Autenticação',
-      slug: 'auth-core-api',
+      name: 'Sentinela — Monitoramento de Acesso Veicular',
+      slug: 'sentinela-acesso-veicular',
+      status: 'production',
+      subtitle: 'TCC / XIX SIMGETEC — FATEC Carapicuíba',
+      description:
+        'Plataforma completa de controle e monitoramento de acesso veicular integrando API REST, painel administrativo reativo, aplicativo móvel e reconhecimento óptico de placas (OCR).',
+      highlights: [
+        'Integração entre API REST em Laravel, painel em Livewire, app móvel (NativePHP) e OCR em Python (FastAPI + EasyOCR)',
+        'Persistência em PostgreSQL (Supabase) e controle de acesso por papéis (RBAC) restrito a docentes e administração',
+        'Levantamento de requisitos com usuários finais e documentação de arquitetura e contingência',
+      ],
+      stack: [
+        'PHP 8+',
+        'Laravel',
+        'Livewire',
+        'NativePHP',
+        'Python',
+        'FastAPI',
+        'EasyOCR',
+        'PostgreSQL',
+      ],
+      repoUrl: 'https://github.com/felipecarvalho-back',
+    },
+    {
+      name: 'APIs RESTful & Aplicações Web Full Stack',
+      slug: 'apis-mvc-fullstack',
       status: 'open-source',
+      subtitle: 'Node.js / Express, PHP & Bancos Relacionais',
       description:
-        'API RESTful completa com autenticação JWT + Refresh Token, controle de permissões (RBAC), validação de dados e documentação Swagger/OpenAPI.',
+        'Conjunto de APIs REST e sistemas web estruturados no padrão MVC com foco em autenticação segura, persistência relacional otimizada e padronização em containers.',
       highlights: [
-        'Arquitetura em camadas (Controller, Service, Repository)',
-        'Rate limiting, hash seguro de senhas e logs estruturados',
-        'Containerizado com Docker + PostgreSQL',
+        'Autenticação e controle de sessão com JWT, Cookies e hash bcrypt',
+        'Consultas SQL estruturadas (JOINs, agregações e validação de integridade) em MySQL e PostgreSQL',
+        'Ambientes reproduzíveis configurados com Docker e Docker Compose',
       ],
-      stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'Docker', 'JWT'],
+      stack: [
+        'Node.js',
+        'Express',
+        'PHP',
+        'CodeIgniter 4',
+        'Laravel',
+        'MySQL',
+        'PostgreSQL',
+        'Docker',
+      ],
       repoUrl: 'https://github.com/felipecarvalho-back',
     },
     {
-      name: 'Sistema Full Stack de Controle Financeiro',
-      slug: 'finances-fullstack',
-      status: 'in-dev',
-      description:
-        'Plataforma web para controle de receitas, despesas e relatórios mensais, integrando backend escalável a um dashboard reativo em Vue 3.',
-      highlights: [
-        'Filtros por período, categorias e indicadores consolidados',
-        'Integração tipada ponta a ponta com TypeScript',
-      ],
-      stack: ['Vue 3', 'TypeScript', 'REST API', 'SQL'],
-      repoUrl: 'https://github.com/felipecarvalho-back',
-    },
-    {
-      name: 'felipe-site (Portfólio CLI)',
+      name: 'felipe-site (Portfólio Dev CLI)',
       slug: 'felipe-site',
       status: 'production',
+      subtitle: 'Portfólio Pessoal & Integração GitHub API',
       description:
-        'Este próprio portfólio pessoal inspirado em terminais Unix/Dev, com terminal interativo integrado e deploy automatizado via GitHub Actions.',
+        'Portfólio interativo inspirado em terminais Unix/Dev, com CLI funcional no navegador, listagem dinâmica de repositórios via API do GitHub e CI/CD no GitHub Pages.',
       highlights: [
-        'Terminal interativo com comandos customizados (help, skills, projects)',
-        'Integração em tempo real com a API pública do GitHub',
+        'Terminal interativo com comandos para explorar perfil, stack, projetos e contato',
+        'Pipeline automatizado via GitHub Actions a cada push na branch principal',
       ],
-      stack: ['Vue 3', 'TypeScript', 'Vite', 'GitHub Pages'],
+      stack: ['Vue 3', 'TypeScript', 'Vite', 'GitHub Actions'],
       repoUrl: 'https://github.com/felipecarvalho-back/felipe-site',
     },
   ],
 
   timeline: [
     {
-      period: 'Atual',
+      period: '2026',
       type: 'work',
-      role: 'Desenvolvedor Backend / Full Stack',
-      organization: 'Projetos & Desenvolvimento Contínuo',
-      location: 'Remoto',
+      role: 'Estagiário de Tecnologia da Informação (PROATI)',
+      organization: 'Secretaria da Educação do Estado de São Paulo (SEDUC-SP)',
+      location: 'São Paulo, SP',
       summary:
-        'Desenvolvimento de APIs REST, microsserviços, automações e aplicações Full Stack utilizando ecossistema moderno de TypeScript, bancos relacionais e containers.',
-      tags: ['APIs', 'Backend', 'Arquitetura', 'Docker'],
+        'Atendimento direto a usuários finais (docentes, gestores e equipe administrativa), diagnóstico de falhas técnicas com comunicação clara, gerenciamento de ativos de TI e suporte à operação crítica durante exames oficiais (Provão Paulista — Resolução SEDUC 58/2026).',
+      tags: ['Suporte de TI', 'Gestão de Ativos', 'Operação Crítica', 'SEDUC-SP'],
     },
     {
-      period: '2024 — Presente',
+      period: 'Ago/2024 – Jul/2027',
       type: 'education',
-      role: 'Formação em Tecnologia / Engenharia de Software',
-      organization: 'Sua Instituição de Ensino (Edite em profile.ts)',
+      role: 'Tecnólogo em Análise e Desenvolvimento de Sistemas (ADS)',
+      organization: 'FATEC Carapicuíba',
+      location: 'Em andamento',
       summary:
-        'Estudos aprofundados em estruturas de dados, algoritmos, bancos de dados, redes de computadores, engenharia de software e padrões de projeto.',
-      tags: ['Algoritmos', 'SQL', 'POO', 'Engenharia de Software'],
+        'Graduação tecnológica com foco em engenharia de software, arquitetura de sistemas, bancos de dados, desenvolvimento web/mobile e projeto aplicado (Sentinela — XIX SIMGETEC).',
+      tags: ['Engenharia de Software', 'APIs', 'Banco de Dados', 'TCC Sentinela'],
+    },
+    {
+      period: 'Jul/2024 · Mai/2024 · Nov/2023',
+      type: 'cert',
+      role: 'Formações Complementares em Back-end & Dados',
+      organization: 'Senac Lapa Tito · SENAI Roberto Simonsen · IFMG',
+      summary:
+        'Cursos intensivos de aperfeiçoamento técnico: Desenvolvedor Web Back-End Node.js (Senac Lapa Tito, Jul/2024), Programação de Banco de Dados (SENAI Roberto Simonsen, Mai/2024) e JavaScript Básico (IFMG, Nov/2023).',
+      tags: ['Node.js', 'SQL & Bancos de Dados', 'JavaScript'],
+    },
+    {
+      period: 'Fev/2021 – Dez/2023',
+      type: 'education',
+      role: 'Ensino Médio Integrado ao Técnico em Desenvolvimento de Sistemas',
+      organization: 'ETEC Basilides de Godoy',
+      location: 'Concluído',
+      summary:
+        'Base técnica sólida em lógica de programação, orientação a objetos, desenvolvimento web (PHP, C#, JS), modelagem de bancos de dados relacionais e projetos práticos em equipe.',
+      tags: ['Lógica & POO', 'PHP & C#', 'SQL', 'Desenvolvimento Web'],
     },
   ],
 }

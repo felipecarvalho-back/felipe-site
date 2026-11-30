@@ -36,7 +36,7 @@ function closeMenu() {
       <div class="nav-right">
         <span v-if="profile.availableForWork" class="status-pill mono">
           <span class="status-dot"></span>
-          online
+          aberto a estágio / jr
         </span>
 
         <button

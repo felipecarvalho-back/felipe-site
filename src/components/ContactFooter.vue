@@ -37,8 +37,10 @@ async function copyEmail() {
             <span class="section-prompt">$ ./iniciar-conversa.sh</span>
             <h2 class="section-title">Vamos conversar?</h2>
             <p class="contact-desc">
-              Estou aberto a oportunidades como Desenvolvedor Backend ou Full Stack, colaborações em
-              projetos e trocas de ideia sobre engenharia de software.
+              Estou em busca da minha primeira oportunidade profissional como Desenvolvedor
+              (<strong>Estágio</strong> ou <strong>Júnior</strong> em Back-end / Full Stack). Se você
+              procura alguém com base técnica sólida, projetos reais construídos do zero e muita
+              vontade de aprender e contribuir em equipe, entre em contato!
             </p>
           </div>
 
@@ -67,8 +69,21 @@ async function copyEmail() {
               class="contact-card mono"
             >
               <span class="card-label">LinkedIn</span>
-              <strong class="card-value">{{ profile.name }}</strong>
+              <strong class="card-value">{{ profile.socials.linkedinHandle }}</strong>
               <span class="card-action">[conectar ↗]</span>
+            </a>
+
+            <a
+              v-if="profile.socials.cvUrl"
+              :href="profile.socials.cvUrl"
+              download="Curriculo_Felipe_Oropeza.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card mono"
+            >
+              <span class="card-label">Currículo Completo (PDF)</span>
+              <strong class="card-value">Curriculo_Felipe_Oropeza.pdf</strong>
+              <span class="card-action">[baixar ↓]</span>
             </a>
           </div>
         </div>

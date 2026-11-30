@@ -19,24 +19,25 @@ const initialLines: TerminalLine[] = [
     command: 'cat ./developer.json',
     output: [
       '{',
-      `  "nome": "${profile.name}",`,
-      `  "cargo": "${profile.role}",`,
+      `  "nome": "${profile.fullName}",`,
+      `  "objetivo": "Estágio ou Júnior — Dev Back-end / Full Stack",`,
+      `  "formacao": "ADS @ FATEC Carapicuíba | Técnico DS @ ETEC",`,
       `  "local": "${profile.location}",`,
-      `  "status": "${profile.availableForWork ? 'Disponível para oportunidades' : 'Focado em projetos atuais'}"`,
+      `  "disponibilidade": "Imediata para oportunidades"`,
       '}',
     ],
     accent: 'cyan',
   },
   {
     id: lineCounter++,
-    output: ['Digite "help" ou clique em um atalho abaixo para interagir com o terminal.'],
+    output: ['Digite "help" ou clique em um atalho abaixo para explorar meu perfil.'],
     accent: 'green',
   },
 ]
 
 const history = ref<TerminalLine[]>([...initialLines])
 
-const quickCommands = ['help', 'skills', 'projects', 'contact', 'clear']
+const quickCommands = ['help', 'skills', 'projects', 'cv', 'contact', 'clear']
 
 function runCommand(rawCmd?: string) {
   const input = (rawCmd ?? commandInput.value).trim()
@@ -57,13 +58,25 @@ function runCommand(rawCmd?: string) {
     case 'help':
       output = [
         'Comandos disponíveis:',
-        '  whoami     → Resumo sobre mim',
+        '  whoami     → Resumo profissional e formação',
         '  skills     → Lista minha stack tecnológica',
-        '  projects   → Exibe projetos em destaque',
-        '  contact    → Links de contato e GitHub',
+        '  projects   → Exibe projetos (Sentinela, APIs MVC...)',
+        '  cv         → Abre/baixa meu currículo em PDF',
+        '  contact    → Links de contato, LinkedIn e GitHub',
         '  clear      → Limpa o terminal',
       ]
       accent = 'cyan'
+      break
+
+    case 'cv':
+      if (profile.socials.cvUrl) {
+        window.open(profile.socials.cvUrl, '_blank', 'noopener,noreferrer')
+        output = ['Abrindo Curriculo_Felipe_Oropeza.pdf em uma nova aba...']
+        accent = 'green'
+      } else {
+        output = ['Currículo em PDF não configurado.']
+        accent = 'amber'
+      }
       break
 
     case 'whoami':

@@ -31,16 +31,14 @@ import { profile } from '../data/profile'
             <span>config.yml</span>
           </div>
           <pre class="specs-code mono"><code><span class="key">desenvolvedor</span>:
-  <span class="key">handle</span>: <span class="str">"@{{ profile.handle }}"</span>
+  <span class="key">nome</span>: <span class="str">"{{ profile.fullName }}"</span>
   <span class="key">localizacao</span>: <span class="str">"{{ profile.location }}"</span>
-  <span class="key">foco</span>:
-    - <span class="val">APIs RESTful &amp; Microsserviços</span>
-    - <span class="val">Modelagem SQL / NoSQL</span>
-    - <span class="val">Autenticação, Segurança &amp; Testes</span>
-    - <span class="val">Aplicações Web Full Stack</span>
-  <span class="key">boas_praticas</span>:
-    - <span class="val">Clean Code &amp; SOLID</span>
-    - <span class="val">Git Flow &amp; CI/CD</span></code></pre>
+  <span class="key">formacao</span>:<template v-for="item in profile.yamlSpecs.formacao" :key="item">
+    - <span class="val">{{ item }}</span></template>
+  <span class="key">foco_tecnico</span>:<template v-for="item in profile.yamlSpecs.foco" :key="item">
+    - <span class="val">{{ item }}</span></template>
+  <span class="key">idiomas</span>:<template v-for="item in profile.yamlSpecs.idiomas" :key="item">
+    - <span class="str">"{{ item }}"</span></template></code></pre>
         </div>
       </div>
     </div>

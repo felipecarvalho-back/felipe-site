@@ -110,6 +110,7 @@ function formatDate(iso: string) {
 
           <div class="project-body">
             <h3 class="project-title">{{ project.name }}</h3>
+            <p v-if="project.subtitle" class="project-subtitle mono">{{ project.subtitle }}</p>
             <p class="project-desc">{{ project.description }}</p>
 
             <ul class="project-highlights">
@@ -306,8 +307,14 @@ function formatDate(iso: string) {
 .project-title {
   font-size: 1.15rem;
   font-weight: 700;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.3rem;
   color: var(--text-primary);
+}
+
+.project-subtitle {
+  font-size: 0.78rem;
+  color: var(--accent-green);
+  margin-bottom: 0.65rem;
 }
 
 .project-desc {
