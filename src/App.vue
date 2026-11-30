@@ -1,7 +1,19 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import NavbarTerminal from './components/NavbarTerminal.vue'
+import HeroTerminal from './components/HeroTerminal.vue'
+import AboutAndStack from './components/AboutAndStack.vue'
+import ProjectsSection from './components/ProjectsSection.vue'
+import TimelineSection from './components/TimelineSection.vue'
+import ContactFooter from './components/ContactFooter.vue'
 </script>
 
 <template>
-  <HelloWorld />
+  <NavbarTerminal />
+  <main>
+    <HeroTerminal />
+    <AboutAndStack />
+    <ProjectsSection />
+    <TimelineSection />
+  </main>
+  <ContactFooter />
 </template>
