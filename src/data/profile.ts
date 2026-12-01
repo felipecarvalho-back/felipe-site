@@ -13,6 +13,11 @@ export interface SkillGroup {
   items: string[]
 }
 
+export interface RepoLink {
+  label: string
+  url: string
+}
+
 export interface ProjectItem {
   name: string
   slug: string
@@ -22,6 +27,7 @@ export interface ProjectItem {
   highlights: string[]
   stack: string[]
   repoUrl?: string
+  repos?: RepoLink[]
   liveUrl?: string
 }
 
@@ -65,14 +71,14 @@ export const profile: ProfileData = {
   handle: 'felipecarvalho-back',
   role: 'Em busca de Estágio / Júnior em Back-end ou Full Stack',
   headline:
-    'Graduando em Análise e Desenvolvimento de Sistemas (FATEC) e Técnico em DS (ETEC), construindo projetos práticos com APIs REST, Node.js, PHP/Laravel, SQL e Docker em busca da minha primeira oportunidade como desenvolvedor.',
+    'Graduando em Análise e Desenvolvimento de Sistemas (FATEC) e Técnico em DS (ETEC), construindo APIs REST, microsserviços, bibliotecas reativas e aplicações Web/Mobile em busca da minha primeira oportunidade como desenvolvedor.',
   location: 'Caieiras, SP · Brasil',
   availableForWork: true,
 
   about: [
     'Sou estudante de Análise e Desenvolvimento de Sistemas na FATEC Carapicuíba, Técnico em Desenvolvimento de Sistemas pela ETEC Basilides de Godoy e atualmente atuo como Estagiário de TI na SEDUC-SP. Meu objetivo atual é conquistar minha primeira oportunidade profissional especificamente como Desenvolvedor (Estágio ou Júnior — Back-end ou Full Stack).',
-    'Ao longo da minha formação técnica e superior, venho desenvolvendo projetos práticos completos — incluindo meu TCC apresentado no XIX SIMGETEC (Sentinela) — construindo APIs REST e sistemas web em arquitetura MVC com Node.js (Express), PHP 8+ (Laravel, CodeIgniter 4, Slim 4), ASP.NET (C#) e Python (FastAPI).',
-    'Tenho base sólida em bancos de dados relacionais (PostgreSQL, MySQL) e NoSQL (MongoDB), autenticação segura (JWT, sessões, RBAC), Docker e Git/GitHub, além de vivência real de atendimento a usuários, resolução de problemas e responsabilidade operacional.',
+    'Gosto de entender como as ferramentas funcionam por baixo dos panos: além de desenvolver sistemas completos com Laravel, NestJS, Node.js/Express, CodeIgniter 4, Slim 4 e FastAPI, construí do zero meu próprio microframework PHP MVC (Forge MVC) e uma biblioteca de componentes reativos inspirada no Livewire (PhpWire).',
+    'Tenho base sólida em bancos de dados relacionais (PostgreSQL, MySQL, SQLite) e NoSQL (MongoDB), autenticação segura (JWT, Sessões, RBAC), tempo real (Socket.IO e Mercure SSE), testes automatizados (Pest/PHPUnit) e Docker.',
   ],
 
   yamlSpecs: {
@@ -81,18 +87,18 @@ export const profile: ProfileData = {
       'Técnico em DS — ETEC Basilides de Godoy',
     ],
     foco: [
-      'APIs RESTful & Arquitetura MVC',
+      'APIs RESTful, Clean Arch & MVC',
       'Autenticação (JWT, Sessões, RBAC)',
-      'Modelagem SQL (PostgreSQL / MySQL) & MongoDB',
-      'Containers Docker & Integração Full Stack',
+      'Tempo Real (WebSockets / Socket.IO & Mercure)',
+      'Modelagem SQL (PostgreSQL / MySQL) & Prisma ORM',
     ],
     idiomas: ['Português (Nativo)', 'Inglês (Leitura técnica)'],
   },
 
   metrics: [
-    { label: 'Back-end Core', value: 'Node.js · PHP 8+ · C#' },
-    { label: 'Bancos de Dados', value: 'PostgreSQL · MySQL · Mongo' },
-    { label: 'Formação', value: 'FATEC & ETEC' },
+    { label: 'Back-end Core', value: 'PHP 8+ · Node/NestJS · Python' },
+    { label: 'Bancos & ORMs', value: 'PostgreSQL · MySQL · Prisma' },
+    { label: 'Repositórios Públicos', value: '28 Projetos no GitHub' },
   ],
 
   socials: {
@@ -109,56 +115,51 @@ export const profile: ProfileData = {
       category: 'Back-end & APIs REST',
       command: 'ls ./skills/backend',
       items: [
-        'Node.js (Express)',
-        'PHP 8+',
-        'Laravel',
-        'CodeIgniter 4',
-        'Slim 4',
-        'ASP.NET (C#)',
+        'PHP 8+ (Laravel, CodeIgniter 4, Slim 4)',
+        'Node.js (Express & NestJS)',
         'Python (FastAPI)',
-        'Arquitetura MVC',
-        'JWT / Cookies / bcrypt',
-        'RBAC',
+        'ASP.NET (C#)',
+        'Arquitetura MVC & Clean Arch',
+        'JWT / Sessões / RBAC',
+        'Socket.IO & Mercure SSE',
+        'Swagger / OpenAPI',
       ],
     },
     {
-      category: 'Bancos de Dados & SQL',
+      category: 'Bancos de Dados & ORMs',
       command: 'ls ./skills/database',
       items: [
-        'PostgreSQL',
-        'Supabase',
-        'MySQL',
+        'PostgreSQL (Supabase)',
+        'MySQL / MariaDB',
+        'SQLite',
         'MongoDB',
-        'Modelagem Relacional',
-        'Consultas SQL (JOIN, GROUP BY)',
-        'Otimização & Consistência',
+        'Eloquent & Prisma ORM',
+        'PDO & Query Builder',
+        'Modelagem & Otimização SQL',
       ],
     },
     {
-      category: 'Front-end & Mobile',
+      category: 'Front-end, Reatividade & Mobile',
       command: 'ls ./skills/frontend',
       items: [
-        'JavaScript (ES6+)',
-        'TypeScript',
-        'Vue 3',
-        'Livewire',
-        'Alpine.js',
-        'Tailwind CSS',
-        'Bootstrap',
-        'HTML5 & CSS3',
-        'NativePHP',
+        'TypeScript & JavaScript (ES6+)',
+        'Vue 3 & Vite',
+        'Livewire 4 & Alpine.js',
+        'HTMX',
+        'NativePHP (Mobile & Electron)',
+        'Tailwind CSS & Bootstrap 5',
       ],
     },
     {
-      category: 'DevOps & Ferramentas',
+      category: 'Qualidade, DevOps & Ferramentas',
       command: 'ls ./skills/devops',
       items: [
-        'Git & GitHub (PRs, Branches)',
-        'Docker',
-        'Docker Compose',
-        'Postman',
-        'NPM & Composer',
-        'GitHub Actions',
+        'Docker & Docker Compose',
+        'FrankenPHP & Caddy',
+        'Git & GitHub Actions',
+        'Pest PHP & PHPUnit',
+        'PHPStan (Level 8)',
+        'Postman, NPM & Composer',
       ],
     },
   ],
@@ -166,65 +167,126 @@ export const profile: ProfileData = {
   projects: [
     {
       name: 'Sentinela — Monitoramento de Acesso Veicular',
-      slug: 'sentinela-acesso-veicular',
+      slug: 'sentinela-ecossistema',
       status: 'production',
       subtitle: 'TCC / XIX SIMGETEC — FATEC Carapicuíba',
       description:
-        'Plataforma completa de controle e monitoramento de acesso veicular integrando API REST, painel administrativo reativo, aplicativo móvel e reconhecimento óptico de placas (OCR).',
+        'Ecossistema completo para controle de portaria e reconhecimento automático de placas (Mercosul e padrão antigo), integrando painel web em tempo real, aplicativo móvel nativo e microsserviço de Visão Computacional (OCR).',
       highlights: [
-        'Integração entre API REST em Laravel, painel em Livewire, app móvel (NativePHP) e OCR em Python (FastAPI + EasyOCR)',
-        'Persistência em PostgreSQL (Supabase) e controle de acesso por papéis (RBAC) restrito a docentes e administração',
-        'Levantamento de requisitos com usuários finais e documentação de arquitetura e contingência',
+        'Painel da guarita e API central em Laravel 13 + Livewire 4 com RBAC e armazenamento híbrido (Cloudinary/Local)',
+        'API OCR em Python (FastAPI + EasyOCR) otimizada com quantização INT8 em Docker (~1s de inferência)',
+        'App mobile em NativePHP Mobile v4 com captura segura de câmera privada e autenticação Bearer JWT',
       ],
       stack: [
-        'PHP 8+',
-        'Laravel',
-        'Livewire',
-        'NativePHP',
+        'Laravel 13',
+        'Livewire 4',
+        'NativePHP Mobile',
         'Python',
         'FastAPI',
         'EasyOCR',
         'PostgreSQL',
-      ],
-      repoUrl: 'https://github.com/felipecarvalho-back',
-    },
-    {
-      name: 'APIs RESTful & Aplicações Web Full Stack',
-      slug: 'apis-mvc-fullstack',
-      status: 'open-source',
-      subtitle: 'Node.js / Express, PHP & Bancos Relacionais',
-      description:
-        'Conjunto de APIs REST e sistemas web estruturados no padrão MVC com foco em autenticação segura, persistência relacional otimizada e padronização em containers.',
-      highlights: [
-        'Autenticação e controle de sessão com JWT, Cookies e hash bcrypt',
-        'Consultas SQL estruturadas (JOINs, agregações e validação de integridade) em MySQL e PostgreSQL',
-        'Ambientes reproduzíveis configurados com Docker e Docker Compose',
-      ],
-      stack: [
-        'Node.js',
-        'Express',
-        'PHP',
-        'CodeIgniter 4',
-        'Laravel',
-        'MySQL',
-        'PostgreSQL',
         'Docker',
       ],
-      repoUrl: 'https://github.com/felipecarvalho-back',
+      repos: [
+        { label: 'web-tcc', url: 'https://github.com/felipecarvalho-back/web-tcc' },
+        { label: 'api-alpr', url: 'https://github.com/felipecarvalho-back/api-alpr' },
+        { label: 'mobile-tcc', url: 'https://github.com/felipecarvalho-back/mobile-tcc' },
+      ],
     },
     {
-      name: 'felipe-site (Portfólio Dev CLI)',
-      slug: 'felipe-site',
-      status: 'production',
-      subtitle: 'Portfólio Pessoal & Integração GitHub API',
+      name: 'Forge MVC & Sistema Escolar Real-Time',
+      slug: 'forge-mvc-framework',
+      status: 'open-source',
+      subtitle: 'Microframework PHP 8.5+ Autoral + Aplicação Real',
       description:
-        'Portfólio interativo inspirado em terminais Unix/Dev, com CLI funcional no navegador, listagem dinâmica de repositórios via API do GitHub e CI/CD no GitHub Pages.',
+        'Microframework MVC full-stack construído do zero para dominar os internos de um framework moderno — colocado à prova em um Sistema Escolar real de ocorrências pedagógicas em tempo real.',
       highlights: [
-        'Terminal interativo com comandos para explorar perfil, stack, projetos e contato',
-        'Pipeline automatizado via GitHub Actions a cada push na branch principal',
+        'Container IoC com Autowiring via Reflection API, roteamento por PHP 8 Attributes e pipeline PSR-15',
+        'Active Record ORM com Eager Loading anti-N+1, DTOs validados, filas Redis/DB e CLI própria (php forge)',
+        'Sistema Escolar integrado com FrankenPHP Worker Mode, HTMX e notificações instantâneas via Mercure SSE',
       ],
-      stack: ['Vue 3', 'TypeScript', 'Vite', 'GitHub Actions'],
-      repoUrl: 'https://github.com/felipecarvalho-back/felipe-site',
+      stack: [
+        'PHP 8.5+',
+        'Reflection API',
+        'PDO ORM',
+        'FrankenPHP',
+        'Mercure SSE',
+        'HTMX',
+        'Redis',
+        'Docker',
+      ],
+      repos: [
+        { label: 'forge-mvc', url: 'https://github.com/felipecarvalho-back/forge-mvc' },
+        { label: 'sistema-escolar', url: 'https://github.com/felipecarvalho-back/sistema-escolar' },
+      ],
+    },
+    {
+      name: 'PhpWire — Componentes Reativos Server-Side',
+      slug: 'phpwire',
+      status: 'open-source',
+      subtitle: 'Biblioteca PHP inspirada no Laravel Livewire',
+      description:
+        'Biblioteca leve em PHP puro para criar interfaces dinâmicas e reativas sincronizadas entre navegador e servidor sem escrever JavaScript, compatível com PHP procedural, Slim ou CodeIgniter 4.',
+      highlights: [
+        'Sincronização de estado via wire:snapshot, diretivas wire:* e compilação de templates com BladeOne',
+        'Segurança robusta com assinatura HMAC de estado, atributo #[Locked] e validação declarativa #[Validate]',
+        'Qualidade assegurada com análise estática máxima (PHPStan Level 8) e suíte de testes PHPUnit',
+      ],
+      stack: ['PHP 8.1+', 'BladeOne', 'HMAC Security', 'PHPStan Level 8', 'PHPUnit'],
+      repos: [{ label: 'phpwire', url: 'https://github.com/felipecarvalho-back/phpwire' }],
+    },
+    {
+      name: 'Chat Mobile em Tempo Real (NestJS + NativePHP)',
+      slug: 'realtime-chat-ecosystem',
+      status: 'open-source',
+      subtitle: 'API REST + WebSockets & App Offline-First',
+      description:
+        'Arquitetura completa de mensageria instantânea com backend em NestJS + Socket.IO e aplicativo mobile nativo Offline-First com fila de sincronização e confirmação de leitura.',
+      highlights: [
+        'Backend em NestJS 11 + Prisma ORM + Passport JWT com salas Socket.IO, status de entrega/leitura e typing indicator',
+        'App mobile (whats-php) com banco SQLite local, Outbox Pattern para reenvio offline e solicitações estilo Direct',
+      ],
+      stack: ['NestJS 11', 'TypeScript', 'Prisma ORM', 'Socket.IO', 'JWT', 'NativePHP Mobile'],
+      repos: [
+        { label: 'api-mobile', url: 'https://github.com/felipecarvalho-back/api-mobile' },
+        { label: 'whats-php', url: 'https://github.com/felipecarvalho-back/whats-php' },
+      ],
+    },
+    {
+      name: 'Fitinity Community — REST API',
+      slug: 'fitinity-community',
+      status: 'open-source',
+      subtitle: 'Node.js, Express, MySQL & Swagger/OpenAPI',
+      description:
+        'API RESTful completa para rede social e comunidade fitness desenvolvida na FATEC Carapicuíba, com autenticação stateless, upload seguro de mídia e documentação interativa.',
+      highlights: [
+        'Autenticação JWT, upload e validação de imagens com Multer e persistência relacional em MySQL/MariaDB',
+        'Documentação interativa completa via Swagger/OpenAPI + painel web integrado para testes de endpoints',
+      ],
+      stack: ['Node.js', 'Express', 'MySQL', 'JWT', 'Multer', 'Swagger / OpenAPI'],
+      repos: [
+        {
+          label: 'fitinity-community',
+          url: 'https://github.com/felipecarvalho-back/fitinity-community',
+        },
+      ],
+    },
+    {
+      name: 'FinDesk & FinTrack — Gestão Financeira',
+      slug: 'finances-suite',
+      status: 'production',
+      subtitle: 'App Desktop (Electron) & Web Clean Architecture',
+      description:
+        'Duas soluções autorais de planejamento financeiro pessoal: um aplicativo desktop offline empacotado com NativePHP Electron e uma aplicação web multi-tenant em Slim 4.',
+      highlights: [
+        'FinDesk: App desktop em Laravel 13 + Livewire 4 + NativePHP (Electron) + SQLite local e testes com Pest v4',
+        'FinTrack: Arquitetura limpa em Slim 4 + PHP-DI + MySQL com orçamento reativo, caixinhas e carteira de ativos',
+      ],
+      stack: ['Laravel 13', 'Slim 4', 'PHP-DI', 'NativePHP Electron', 'MySQL', 'SQLite', 'Pest PHP'],
+      repos: [
+        { label: 'FinDesk', url: 'https://github.com/felipecarvalho-back/FinDesk' },
+        { label: 'fintrack-php', url: 'https://github.com/felipecarvalho-back/fintrack-php' },
+      ],
     },
   ],
 
@@ -246,8 +308,8 @@ export const profile: ProfileData = {
       organization: 'FATEC Carapicuíba',
       location: 'Em andamento',
       summary:
-        'Graduação tecnológica com foco em engenharia de software, arquitetura de sistemas, bancos de dados, desenvolvimento web/mobile e projeto aplicado (Sentinela — XIX SIMGETEC).',
-      tags: ['Engenharia de Software', 'APIs', 'Banco de Dados', 'TCC Sentinela'],
+        'Graduação tecnológica com foco em engenharia de software, arquitetura de sistemas, APIs REST (Node.js/PHP), bancos de dados e desenvolvimento do projeto aplicado Sentinela (XIX SIMGETEC).',
+      tags: ['Engenharia de Software', 'APIs REST', 'Banco de Dados', 'TCC Sentinela'],
     },
     {
       period: 'Jul/2024 · Mai/2024 · Nov/2023',

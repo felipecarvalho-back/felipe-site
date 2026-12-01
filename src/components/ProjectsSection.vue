@@ -128,8 +128,20 @@ function formatDate(iso: string) {
               </div>
 
               <div class="project-links mono">
+                <template v-if="project.repos?.length">
+                  <a
+                    v-for="repo in project.repos"
+                    :key="repo.url"
+                    :href="repo.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="proj-link"
+                  >
+                    [{{ repo.label }} ↗]
+                  </a>
+                </template>
                 <a
-                  v-if="project.repoUrl"
+                  v-else-if="project.repoUrl"
                   :href="project.repoUrl"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -372,7 +384,8 @@ function formatDate(iso: string) {
 .project-links {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
   font-size: 0.82rem;
 }
 
